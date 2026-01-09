@@ -236,6 +236,8 @@ This application is intentionally insecure and should only be used for education
 
 Created for penetration testing training and education. Based on OWASP Top 10 vulnerabilities and common web application security flaws.
 
+**Note**: This project was created using AI assistance to accelerate development and ensure comprehensive coverage of common web vulnerabilities for educational purposes.
+
 ---
 
 **Remember**: The goal is to learn how to identify and fix these vulnerabilities, not to use them maliciously!
