@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('../partials/navbar') %>
+
+    <div class="container my-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1>System Tools</h1>
+            <a href="/admin/dashboard" class="btn btn-secondary">Back to Dashboard</a>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title">Network Diagnostics</h5>
+                        <form method="POST" action="/admin/system/ping">
+                            <div class="mb-3">
+                                <label for="host" class="form-label">Host to Ping</label>
+                                <input type="text" class="form-control" id="host" name="host" placeholder="example.com" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Run Ping</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title">View Logs</h5>
+                        <form method="POST" action="/admin/system/logs">
+                            <div class="mb-3">
+                                <label for="file" class="form-label">Log File</label>
+                                <input type="text" class="form-control" id="file" name="file" placeholder="app.log" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">View Log</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <% if (output) { %>
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Output</h5>
+                <pre class="bg-dark text-white p-3 rounded"><%= output %></pre>
+            </div>
+        </div>
+        <% } %>
+    </div>
+
+    <%- include('../partials/footer') %>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

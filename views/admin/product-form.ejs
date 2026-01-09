@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('../partials/navbar') %>
+
+    <div class="container my-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1><%= product ? 'Edit Product' : 'Add New Product' %></h1>
+            <a href="/admin/products" class="btn btn-secondary">Back to Products</a>
+        </div>
+
+        <div class="card">
+            <div class="card-body">
+                <form method="POST" action="<%= product ? '/admin/products/update/' + product._id : '/admin/products/create' %>">
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Product Name</label>
+                        <input type="text" class="form-control" id="name" name="name" value="<%= product ? product.name : '' %>" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Description</label>
+                        <textarea class="form-control" id="description" name="description" rows="4" required><%= product ? product.description : '' %></textarea>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="price" class="form-label">Price</label>
+                                <input type="number" step="0.01" class="form-control" id="price" name="price" value="<%= product ? product.price : '' %>" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="stock" class="form-label">Stock</label>
+                                <input type="number" class="form-control" id="stock" name="stock" value="<%= product ? product.stock : '100' %>" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="category" class="form-label">Category</label>
+                                <select class="form-select" id="category" name="category" required>
+                                    <option value="electronics" <%= product && product.category === 'electronics' ? 'selected' : '' %>>Electronics</option>
+                                    <option value="clothing" <%= product && product.category === 'clothing' ? 'selected' : '' %>>Clothing</option>
+                                    <option value="books" <%= product && product.category === 'books' ? 'selected' : '' %>>Books</option>
+                                    <option value="home" <%= product && product.category === 'home' ? 'selected' : '' %>>Home & Garden</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="image" class="form-label">Image URL</label>
+                                <input type="text" class="form-control" id="image" name="image" value="<%= product ? product.image : '/images/default-product.jpg' %>">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" id="featured" name="featured" value="true" <%= product && product.featured ? 'checked' : '' %>>
+                        <label class="form-check-label" for="featured">Featured Product</label>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Save Product</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <%- include('../partials/footer') %>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
